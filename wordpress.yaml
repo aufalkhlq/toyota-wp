@@ -1,0 +1,15 @@
+on_http_request:
+  - expressions:
+      - "req.url.path.contains('/wp-admin')"
+    actions:
+      - type: restrict-ips
+        config:
+          enforce: true
+          allow:
+            - 192.168.1.13/32
+
+  - actions:
+      - type: add-headers
+        config:
+          headers:
+            host: localhost
